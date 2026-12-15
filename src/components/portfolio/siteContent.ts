@@ -7,45 +7,55 @@ export const heroChips = [
   "Enterprise ML",
 ];
 
-export const resumeUrl = "/resume/SambidPradhan_Resume.docx";
+export const resumeUrl = "/resume/Sambid_Pradhan_Resume.pdf";
 
 export const proofPoints = [
-  { value: "8+", label: "years building AI, ML, and data systems" },
-  { value: "$5M+", label: "annual recovery influenced through claims automation" },
-  { value: "30%", label: "forecast accuracy lift over baseline in retail ML" },
-  { value: "Prod", label: "healthcare AI systems shipped in regulated environments" },
+  { value: "8+ years", label: "Building AI, ML, and data systems" },
+  { value: "$5M+", label: "In annual recovery influenced by claims automation" },
+  { value: "+15 pp", label: "Forecast accuracy rose from 50% to ~65% across 300 retail categories" },
+  { value: "Production AI", label: "Shipped AI systems in regulated healthcare environments" },
 ];
 
 export const capabilityPillars = [
   {
-    title: "Agentic AI Architecture",
-    text: "LangGraph and LangChain systems with durable workflow state, tool use, retries, and enterprise observability.",
+    title: "Architecture Leadership",
+    text: "Led a 50-person data science team, providing technical direction, architecture guidance, and delivery oversight.",
   },
   {
-    title: "RAG and LLMOps",
-    text: "Grounded assistants, vector search, prompt evaluation, tracing, model monitoring, and CI/CD for AI releases.",
+    title: "Enterprise Modernization",
+    text: "Modernized healthcare automation spanning 300+ VDIs, moving workflow execution to containerized workers on OpenShift.",
   },
   {
-    title: "Automation Beyond RPA",
-    text: "Custom workflow engines that replace brittle licensing-heavy RPA with auditable, AI-assisted operations.",
+    title: "Team Development",
+    text: "Mentored approximately 40 AI/ML trainees across two cohorts and helped 10+ engineers transition into project delivery roles.",
   },
   {
-    title: "Applied ML at Scale",
-    text: "Forecasting, classification, computer vision, revenue leakage systems, and monitored cloud deployments.",
+    title: "Systems at Scale",
+    text: "Architected automation covering approximately 8,000 planograms, 432 planogram types, and 9,000 retail stores.",
   },
 ];
 
 export const resumeHighlights = [
-  "Lead GenAI Architect across enterprise healthcare, retail, and financial-services engagements.",
-  "Built custom agentic automation to replace expensive UiPath-style RPA licensing.",
-  "Established LLMOps and MLOps patterns with LangSmith, Dynatrace, MLflow, CI/CD, and drift monitoring.",
-  "Mentored cross-functional teams and translated business problems into production AI roadmaps.",
+  "Led a 50-person data science team with responsibility for architecture guidance and delivery oversight.",
+  "Modernized legacy UiPath infrastructure spanning 300+ VDIs with containerized workers on OpenShift.",
+  "Mentored approximately 40 AI/ML trainees and enabled 10+ engineers to move into delivery roles.",
+  "Designed enterprise AI platforms with durable orchestration, human approvals, observability, and production guardrails.",
 ];
 
 export const timeline = [
   {
-    period: "May 2021 - Present - 5 yrs",
+    period: "Aug 2024 - Present",
     role: "Architect - AI/ML & GenAI",
+    company: "Nitor Infotech, an Ascendion Company",
+  },
+  {
+    period: "Aug 2023 - Aug 2024",
+    role: "Technical Lead - AI/ML",
+    company: "Nitor Infotech, an Ascendion Company",
+  },
+  {
+    period: "May 2021 - Aug 2023",
+    role: "Senior Data Scientist - R&D",
     company: "Nitor Infotech, an Ascendion Company",
   },
   {
@@ -111,38 +121,48 @@ export type Project = {
 export const clientProjects: Project[] = [
   {
     client: "Cigna Healthcare",
-    title: "Agentic Workflow Automation Platform",
-    role: "GenAI Architect",
+    title: "Da Vinci - Enterprise RPA Modernization & Agentic AI Platform",
+    role: "Architect - AI/ML & GenAI",
     accent: "navy",
     description:
-      "Designed and built a custom n8n-style agentic automation platform enabling intelligent automation of complex healthcare claims workflows - navigating legacy mainframe systems and enterprise browsers. Temporal ensures reliable, durable orchestration with automatic retries and long-running state management.",
+      "Modernized legacy UiPath infrastructure spanning 300+ VDIs by moving workflow execution to containerized workers on OpenShift. Architected a low-code agentic automation platform for enterprise browsers, Citrix desktops, and legacy mainframes, with Temporal-based state persistence, retries, failure recovery, and human approvals.",
     tech: ["LangGraph", "GPT-4.1", "GPT-5.2", "Temporal", "FastAPI", "PostgreSQL", "OpenShift", "LangSmith", "Dynatrace"],
-    impact: "Replaced expensive enterprise RPA licensing with a fully custom, intelligent automation stack",
+    impact: "Modernized healthcare automation spanning 300+ VDIs with durable, human-reviewed workflow execution",
+  },
+  {
+    client: "CVS",
+    title: "CVBOM - Retail Planogram-to-BOM Automation",
+    role: "Technical Lead - AI/ML",
+    accent: "blue",
+    description:
+      "Architected an AI-powered automation pipeline for approximately 8,000 planograms, 432 planogram types, and 9,000 stores. Combined OCR, computer vision, and LLM extraction with product matching, business-rule validation, and human review, using Azure Durable Functions, Queue Storage, and AKS.",
+    tech: ["Azure Kubernetes Service", "Azure Durable Functions", "Azure Queue Storage", "Azure Blob Storage", "SQL"],
+    impact: "Scaled planogram-to-BOM automation across approximately 9,000 retail stores",
   },
   {
     client: "Provation Healthcare",
-    title: "AI-Powered Patient Education Chatbot",
-    role: "GenAI Architect",
+    title: "AI-Powered Patient Education Assistant",
+    role: "Technical Lead - AI/ML",
     accent: "coral",
     description:
       "Designed a context-aware patient chatbot grounded in Provation's approved clinical content using in-scope learning - ensuring accuracy and compliance. LangGraph manages multi-turn conversational state while Pendo captures product usage metrics to continuously improve the patient experience.",
     tech: ["LangGraph", "Azure OpenAI", "LangChain", "Azure AI Search", "Container Apps", "Pendo", "Kubernetes"],
-    impact: "Improved patient adherence and reduced procedure cancellations through personalized AI guidance",
+    impact: "Grounded patient guidance in approved clinical content and instrumented usage and drop-off with Pendo",
   },
   {
     client: "Albertsons Companies",
-    title: "Advanced Assortment Optimization",
-    role: "Data Scientist R&D",
+    title: "Demand Forecasting & Assortment Optimization",
+    role: "Senior Data Scientist - R&D",
     accent: "blue",
     description:
       "Built deep learning and ensemble ML models for demand forecasting and category assortment planning across store locations for one of the largest US grocery retailers. Optuna hyperparameter optimization and time-based cross-validation ensured production-grade reliability.",
     tech: ["CatBoost", "Keras", "Azure ML Pipelines", "MLflow", "Optuna", "Azure Databricks"],
-    impact: "30% improvement over baseline - better assortment decisions across thousands of store locations",
+    impact: "Forecast accuracy rose from 50% to approximately 65% across 300 retail categories",
   },
   {
     client: "Discover Dollar - Retail",
     title: "Enterprise Claims Extraction Pipeline",
-    role: "Associate Data Analyst",
+    role: "Senior Data Analyst",
     accent: "dark",
     description:
       "Architected an automated pipeline for revenue leakage detection and vendor claim generation - processing CSVs, Excel, and database extracts into standardised formats with full audit trails, error handling, and compliance logging.",
@@ -156,10 +176,19 @@ export const hobbyProjects = [
     thumb: "ht-teal",
     badge: "badge-live",
     badgeText: "In Progress",
-    title: "ContractLens - AI Contract Key Term Extractor",
+    title: "Who Actually Said That? Testing AI Meeting Transcripts When People Talk Over Each Other",
     description:
-      "Upload any contract PDF and instantly extract key terms - parties, dates, obligations, penalties, renewal clauses, and governing law - powered by LLM document intelligence.",
-    tags: ["LangChain", "GPT-4.1", "FastAPI", "PDF Parsing"],
+      "An overlap-aware evaluation project testing how reliably AI meeting systems transcribe speech and attribute each line when multiple people talk at the same time.",
+    tags: ["Speaker Diarization", "Overlapping Speech", "ASR", "Evaluation"],
+  },
+  {
+    thumb: "ht-coming",
+    badge: "badge-live",
+    badgeText: "In Progress",
+    title: "Guide on Evaluating & Tuning GPT-Live Conversations with Audio Understanding",
+    description:
+      "A practical guide to evaluating live voice conversations across audio understanding, response quality, latency, turn-taking, and the tuning decisions that improve the experience.",
+    tags: ["GPT-Live", "Audio Understanding", "Voice AI", "Evaluation"],
   },
   {
     thumb: "ht-coming",

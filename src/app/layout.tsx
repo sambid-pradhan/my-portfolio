@@ -4,9 +4,22 @@ import "@/resources/custom.css";
 import "@/components/portfolio/portfolio.css";
 
 import { Meta } from "@once-ui-system/core";
+import type { Viewport } from "next";
+import { Bricolage_Grotesque } from "next/font/google";
 import { PortfolioLayout } from "@/components/portfolio";
 import { Providers } from "@/components";
 import { baseURL, home } from "@/resources";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -28,7 +41,7 @@ const devPerfPatchScript =
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={bricolage.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript + devPerfPatchScript }} />
       </head>

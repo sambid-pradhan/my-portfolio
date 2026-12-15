@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { formatDate } from "@/utils/formatDate";
-import { getTagBadge } from "./blogBadge";
+import { ArticleThumbnail } from "./ArticleThumbnail";
 
 type BlogPost = {
   slug: string;
@@ -14,8 +14,6 @@ type BlogPost = {
     thumbnail?: string;
   };
 };
-
-const THUMBS = ["bt1", "bt2", "bt3", "bt4", "bt5", "bt6"] as const;
 
 function estimateReadMinutes(content: string) {
   const words = content
@@ -31,12 +29,8 @@ export function BlogGrid({ posts }: { posts: BlogPost[] }) {
     <>
       <section className="blog-header">
         <div className="blog-header-inner">
-          <div className="eyebrow light">Thoughts & Writing</div>
-          <h1 className="section-title light" style={{ marginBottom: "1rem" }}>
-            Ideas from the
-            <br />
-            frontier of AI.
-          </h1>
+          <div className="eyebrow light">Writing</div>
+          <h1 className="section-title light">Notes from building AI systems.</h1>
           <p className="blog-intro">
             Practical insights on building, deploying, and scaling AI systems in the real world -
             written for engineers and architects who want to go deeper.
@@ -45,22 +39,16 @@ export function BlogGrid({ posts }: { posts: BlogPost[] }) {
       </section>
 
       <div className="blog-grid">
-        {posts.map((post, index) => {
+        {posts.map((post) => {
           const thumbSrc = post.metadata.thumbnail || post.metadata.image;
-          const badge = getTagBadge(post.metadata.tag);
           return (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-card">
-              <div
-                className={`blog-thumb ${thumbSrc ? "blog-thumb-image" : THUMBS[index % THUMBS.length]}`}
-              >
-                {thumbSrc ? (
-                  <img src={thumbSrc} alt="" />
-                ) : (
-                  <span className={badge.className} aria-hidden="true">
-                    {badge.label}
-                  </span>
-                )}
-              </div>
+              <ArticleThumbnail
+                title={post.metadata.title}
+                tag={post.metadata.tag}
+                src={thumbSrc}
+                alt=""
+              />
               <div className="blog-body">
                 <div className="blog-cat">{post.metadata.tag}</div>
                 <div className="blog-title">{post.metadata.title}</div>
