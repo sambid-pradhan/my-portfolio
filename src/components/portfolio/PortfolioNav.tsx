@@ -7,10 +7,9 @@ import { PortfolioThemeToggle } from "./PortfolioThemeToggle";
 import { pathnameToPage } from "./usePageTransition";
 
 const links = [
-  { href: "/", page: "home" as const, label: "Home" },
-  { href: "/about", page: "about" as const, label: "About" },
+  { href: "/blog", page: "blog" as const, label: "Writing" },
   { href: "/work", page: "work" as const, label: "Work" },
-  { href: "/blog", page: "blog" as const, label: "Blog" },
+  { href: "/about", page: "about" as const, label: "About" },
 ];
 
 export function PortfolioNav() {
@@ -43,7 +42,7 @@ export function PortfolioNav() {
   return (
     <nav className={`site-nav${scrolled ? " is-scrolled" : ""}`} aria-label="Main">
       <Link href="/" className="nav-logo" onClick={close}>
-        S<span>.</span>Pradhan
+        Sambid Pradhan<span>.</span>
       </Link>
       <button
         type="button"

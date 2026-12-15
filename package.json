@@ -7,7 +7,8 @@
     "build": "next build",
     "biome-write": "npx @biomejs/biome format --write .",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "verify:portfolio": "node scripts/verify-portfolio-routes.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",

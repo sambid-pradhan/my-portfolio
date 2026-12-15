@@ -1,0 +1,153 @@
+---
+title: "AI Coding Agents Moved the Bottleneck to Verification"
+summary: "Anthropic's rewrite passed 98% of its tests but initially matched only 24% of production inputs. The lesson: verification, not code generation, now limits delivery."
+publishedAt: "2026-12-08"
+tag: "Agentic AI"
+image: "/images/blog/ai-coding-verification-bottleneck.png"
+thumbnail: "/images/blog/ai-coding-verification-bottleneck.png"
+---
+
+An AI coding agent can produce a large patch before a reviewer finishes reading the previous one. The time saved on implementation moves into checking whether the patch is correct, safe, necessary, and suitable for the codebase.
+
+Anthropic, Shopify, Netflix, and OpenAI ran into this problem on different projects. Each team defined correctness outside the agent, limited the amount of code a person had to inspect, and automated checks the agent could rerun on its own.
+
+The examples point to the same division of work. Agents can implement a change, run checks, and fix failures. Engineers still decide what counts as correct and whether the result should ship.
+
+## Why Did Verification Become the Bottleneck?
+
+In 2026, Anthropic reported that Claude wrote more than 80% of the code it merged by May. During its [Messages API migration to Rust](https://www.anthropic.com/research/migrating-api-to-rust), writing the replacement stopped being the difficult part. Proving that it preserved production behavior took longer.
+
+The first warning came from a gap between tests and reality. In April 2026, the Rust API passed about 98% of its tests, yet only about 24% of compared production inputs matched the Python service. Some differences were only a few bytes, such as JSON escaping. Others could alter a prompt while still returning a plausible answer.
+
+A passing test proves that one known expectation held under a controlled setup. Production includes combinations the test author may never have considered.
+
+Generated code only becomes useful after the team has enough evidence to ship it. Faster generation without faster verification creates a review queue.
+
+## How Did Anthropic Compare Old and New Behavior?
+
+By August 2026, Anthropic raised input parity from roughly 24% to 99.6% by treating the Python service as an executable specification. Requests ran through both implementations, checkpoints located differences, and fingerprints grouped similar failures without requiring engineers to read customer prompts or responses.
+
+```text
+Production request
+        |
+        +--> Python reference --> checkpoints --+
+        |                                      |
+        +--> Rust candidate ----> checkpoints --+--> compare
+                                                       |
+                                                agent investigates
+                                                       |
+                                                engineer reviews
+```
+
+This is differential verification. Anthropic used the running Python service as the specification instead of trying to document every behavior it had accumulated over several years.
+
+Agents tested hypotheses locally in seconds. Shadow traffic then checked each fix against a wider sample. Engineers reviewed the proposed fixes and wrote new rules when an agent drew the wrong conclusion.
+
+After establishing parity, Anthropic reported about 70% less CPU per request, more than 80% less memory, and roughly 20% lower median time to first token.
+
+Shadow comparison also preserves old bugs. It can prove that two implementations behave the same, but it cannot tell an engineer whether the new implementation is maintainable or safe to release.
+
+## Why Did Shopify Design for Small Diffs?
+
+In September 2026, Shopify said its Helix migration system rebuilt one checkpoint at a time and blocked progress until four gates passed. The [Helix engineering report](https://shopify.engineering/helix) describes behavior tests, visual review, two adversarial code reviews, and engineer approval as ordered gates rather than optional advice.
+
+Shopify was moving more than 300 screens from React Native to native Swift and Kotlin. A one-shot migration would leave an engineer with one large diff spanning product behavior, visual fidelity, two platforms, and architecture. Helix moved each decision to the earliest useful checkpoint.
+
+| Hard to review | Easier to verify |
+|---|---|
+| One cross-cutting rewrite | One ordered checkpoint |
+| A new local pattern | An opinionated shared architecture |
+| A large final diff | A commit after each accepted slice |
+| A prose request | Behavior tests plus a running reference |
+
+Each checkpoint gave the reviewer one decision to make. Early changes stayed small while the architecture was still uncertain. Later checkpoints grew only after the team had accepted a pattern.
+
+When a gate failed, the agent fixed the implementation and ran the check again. The reviewer mostly saw code that had already passed the mechanical checks.
+
+## What Did Netflix Keep Deterministic?
+
+In 2026, reporting from Netflix's QCon San Francisco presentation said pull-request volume grew 32% year over year while the Commerce team's main service recorded zero Sev 1 incidents. The account also says Netflix kept builds, tests, screenshot comparisons, merge queues, and canary releases deterministic as agents entered its development process.
+
+Netflix has not published a first-party engineering article covering the full presentation. The details here come from [iMasters' report on Mark Khuzam's QCon session](https://imasters.com/news/netflix-redesigns-sdlc-for-engineers-and-ai-agents-in-production), so the figures should be read as conference reporting.
+
+Netflix let agents choose how to implement a change while keeping the release checks stable.
+
+A unit test can pass while the interface is visibly wrong. Screenshot comparison catches those presentation changes, while merge queues and canaries control how an accepted change reaches users.
+
+Netflix also put architectural decisions into structured records and repository instructions. An automated review cannot enforce a pattern that exists only in an engineer's head.
+
+## Where Should Humans Stay in the Loop?
+
+In 2026, OpenAI reported roughly 1,500 merged pull requests from three engineers over five months while building an internal product with Codex. Its [harness engineering account](https://openai.com/index/harness-engineering/) describes the split in one line: humans steer, agents execute.
+
+| Agents can own | Humans should own |
+|---|---|
+| Implementing a bounded change | Defining intent and non-goals |
+| Running tests and inspections | Choosing architecture |
+| Reading logs, metrics, and traces | Setting risk limits |
+| Retrying failed checks | Judging exceptions and trade-offs |
+| Preparing a reviewable pull request | Approving production release |
+
+OpenAI also reported that human QA capacity became a bottleneck. The team exposed browser state, screenshots, logs, metrics, and traces to agents so they could reproduce bugs and validate fixes before requesting human review.
+
+Automating evidence collection is safer than automating approval. It cuts review time while leaving architecture and release decisions with the people responsible for them.
+
+## How Do You Build a Verification-First Agent Workflow?
+
+Define the acceptance signal before the agent edits a file. The workflow can fit inside an ordinary pull-request process:
+
+1. **Choose what counts as correct.** Use a reference implementation, regression suite, visual reference, performance budget, or explicit policy. If correctness cannot be observed, the agent cannot reliably optimize for it.
+2. **Constrain the change.** Set file boundaries, architecture rules, diff limits, and non-goals. Ask for one reviewable decision per change, not a broad mandate to improve the area.
+3. **Run repeatable checks.** Use the same build, test, visual, security, and release gates regardless of who wrote the code.
+4. **Return failures to the agent.** Provide machine-readable diagnostics and let the agent retry within attempt, time, and cost limits.
+5. **Escalate judgment.** People decide whether the architecture is appropriate, whether an exception is justified, and whether the remaining risk is acceptable.
+
+Measure accepted production changes instead of lines generated or agent sessions completed. Track how many proposed changes pass checks, survive review, ship, and avoid rollback. Cost per accepted change is more useful than cost per agent run.
+
+## Why Do Unnecessary Edits Matter?
+
+In November 2026, Microsoft Research analyzed 7,660 resolved GitHub Copilot CLI trajectories across 18 models. Its paper, [How Much Do Coding Agents Over-Edit, and Why?](https://www.microsoft.com/en-us/research/publication/how-much-do-coding-agents-over-edit-and-why-an-empirical-study-of-unneeded-edits-in-repository-level-agent-patches/), found that about 11% of code units in SWE-bench Verified agent patches were unnecessary under the task tests. About 89% of those unnecessary units changed behavior.
+
+The study did not find that agent code was generally less necessary than developer code. On these benchmarks, agent code was at least as necessary on average. A resolved task could still contain behavioral edits that the task did not require.
+
+Small diffs leave fewer places for an unrequested behavioral change to hide.
+
+The same Microsoft study found that asking an agent to audit its own diff achieved 36% recall and 66% precision for unnecessary code. The audit adds evidence, but it is not an independent check.
+
+## Where Does Verification-First Engineering Fail?
+
+Every verifier has a blind spot. A legacy oracle preserves old bugs. A regression suite covers only cases someone encoded. Screenshot comparison detects change but cannot decide whether the new design is better. A small diff can still affect the wider system.
+
+Shadow traffic, isolated environments, visual evaluation, durable fixtures, and telemetry all need maintenance. For a low-risk change, the harness can cost more than the work it checks.
+
+Human review degrades under volume too. If agents create more pull requests than engineers can understand, approval becomes ceremonial. Reduce work in progress, narrow each change, and attach the evidence a reviewer needs.
+
+Use the lightest verifier that matches the consequence of failure:
+
+| Change type | Best first verifier |
+|---|---|
+| Production migration | Old-versus-new shadow comparison |
+| User-interface change | Interaction tests and visual review |
+| Local bug fix | A regression test and narrow diff |
+| Performance work | Repeatable benchmark and production telemetry |
+| Security-sensitive change | Policy checks plus specialist review |
+| Architecture change | Written constraints and human approval |
+
+## Verdict
+
+The teams getting value from coding agents have turned their engineering rules into checks an agent can run.
+
+Start with a class of change that already consumes review time. Define its acceptance signal, reduce each diff to one decision, and let the agent repair deterministic failures before a person reviews it.
+
+Agent speed only helps when the checks can keep up. Otherwise, the saved implementation time reappears as a review backlog.
+
+## Further Reading
+
+- [Anthropic, "Migrating our Messages API to Rust"](https://www.anthropic.com/research/migrating-api-to-rust), retrieved 2026-12-08
+- [Shopify Engineering, "Helix: The internal tool powering our Shopify app's native migration"](https://shopify.engineering/helix), retrieved 2026-12-08
+- [OpenAI, "Harness engineering: leveraging Codex in an agent-first world"](https://openai.com/index/harness-engineering/), retrieved 2026-12-08
+- [Microsoft Research, "How Much Do Coding Agents Over-Edit, and Why?"](https://www.microsoft.com/en-us/research/publication/how-much-do-coding-agents-over-edit-and-why-an-empirical-study-of-unneeded-edits-in-repository-level-agent-patches/), retrieved 2026-12-08
+- [iMasters, "Netflix: How It Integrated AI Agents Into the SDLC"](https://imasters.com/news/netflix-redesigns-sdlc-for-engineers-and-ai-agents-in-production), retrieved 2026-12-08
+- [Loop Engineering: How to Actually Set One Up in Claude Code or Codex](/blog/loop-engineering)
+- [How to Evaluate an Agent Skill](/blog/evaluate-agent-skill)
+- [Promptfoo in CI/CD: A Practical Playbook for LLM Testing](/blog/ai-regression-suite-promptfoo)

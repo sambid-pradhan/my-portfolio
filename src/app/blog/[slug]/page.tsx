@@ -141,7 +141,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             />
           )}
           <div className="blog-post-content-with-toc">
-            <Column as="article" className="blog-post-article" maxWidth="s">
+            <Column as="article" className="blog-post-article">
               <CustomMDX source={post.content} />
             </Column>
             <aside className="blog-post-toc-aside">

@@ -71,7 +71,8 @@
 :root {
   --font-dm-sans: "DM Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-fraunces: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-heading: var(--font-fraunces);
+  --font-display: var(--font-bricolage), "Arial Rounded MT Bold", sans-serif;
+  --font-heading: var(--font-display);
   --font-body: var(--font-dm-sans);
   --font-label: var(--font-dm-sans);
   --font-code: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
@@ -386,14 +387,14 @@
 
 .blog-post-author,
 .blog-post-author * {
-  color: #1e4845 !important;
+  color: var(--teal-dark) !important;
 }
 
 [data-portfolio-theme="dark"] .blog-post-author,
 [data-portfolio-theme="dark"] .blog-post-author *,
 [data-portfolio-theme="night"] .blog-post-author,
 [data-portfolio-theme="night"] .blog-post-author * {
-  color: #80ff8a !important;
+  color: var(--coral-l) !important;
 }
 
 .blog-post-layout :where(p, li, blockquote, td, th, figcaption),
@@ -425,4 +426,32 @@
   color: var(--teal-dark) !important;
   background: var(--chip-bg);
   border: 1px solid var(--chip-border);
+}
+
+/* Comfortable long-form reading without constraining diagrams. */
+.blog-post-article {
+  width: 100%;
+  max-width: 70ch;
+  margin-inline: auto;
+}
+
+.blog-post-title,
+.blog-post-article :where(h1, h2, h3, h4, h5, h6),
+.blog-post-article :where(h1, h2, h3, h4, h5, h6) * {
+  font-family: var(--font-display), var(--font-heading), sans-serif !important;
+}
+
+.blog-post-article :where(pre, table, img, video, svg, canvas) {
+  max-width: 100%;
+}
+
+.blog-post-article pre {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.blog-post-article table {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
 }

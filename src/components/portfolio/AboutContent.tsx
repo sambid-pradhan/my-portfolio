@@ -32,13 +32,13 @@ export function AboutContent() {
               GenAI architect for teams moving from AI demos to durable systems.
             </h1>
             <p className="about-hero-text">
-              I design agentic AI, RAG, automation, and LLMOps systems for enterprise
-              environments where reliability, observability, compliance, and business impact
-              matter as much as the model.
+              I design agentic AI platforms, RAG systems, durable workflow orchestration, and
+              LLMOps for enterprise environments where reliability, security, human oversight,
+              and business impact matter as much as the model.
             </p>
             <div className="about-hero-actions">
               <a href={resumeUrl} className="btn-primary" download>
-                Download Resume
+                Résumé PDF
               </a>
               <a href="mailto:sambid9988@gmail.com" className="btn-outline">
                 Start a Conversation
@@ -51,7 +51,7 @@ export function AboutContent() {
               <div>
                 <span className="resume-kicker">Sambid Pradhan</span>
                 <h2>GenAI Architect</h2>
-                <p>AI/ML Solution Designer - LLMOps - Agentic AI</p>
+                <p>Agentic AI, RAG & LLMOps - Enterprise AI Platforms</p>
               </div>
             </div>
             <div className="resume-card-focus">
@@ -86,13 +86,12 @@ export function AboutContent() {
       <section className="about-resume-section about-resume-section--plain reveal-section" ref={workRef}>
         <div className="about-resume-grid about-resume-grid--plain">
           <div>
-            <div className="eyebrow">How I Work</div>
-            <h2 className="section-title dark">Architecture first, production always.</h2>
+            <div className="eyebrow">Leadership & Scale</div>
+            <h2 className="section-title dark">Leadership measured in systems and teams.</h2>
             <p className="resume-summary">
-              I lead enterprise AI architecture across healthcare, retail, and financial-services
-              contexts. My work spans workflow agents, grounded clinical assistants,
-              forecasting systems, revenue leakage automation, and the operating layer that makes
-              AI systems measurable after launch.
+              My role has grown from applied data science into technical leadership and enterprise
+              architecture. The common thread is accountable delivery: define the system, guide the
+              team, preserve human control, and make production behavior observable.
             </p>
           </div>
           <div className="capability-list reveal-stagger">
@@ -108,9 +107,9 @@ export function AboutContent() {
 
       <section className="enterprise-section enterprise-section--outcomes reveal-section" ref={outcomesRef}>
         <div className="eyebrow">Selected Enterprise Outcomes</div>
-        <h2 className="section-title dark">Four environments, one pattern: ship the system.</h2>
+        <h2 className="section-title dark">Four systems, each with production constraints.</h2>
         <div className="enterprise-grid enterprise-grid--outcomes reveal-stagger">
-          {clientProjects.map((project, index) => (
+          {clientProjects.slice(0, 4).map((project, index) => (
             <article
               key={project.title}
               className="enterprise-card enterprise-card--outcome"
@@ -157,7 +156,7 @@ export function AboutContent() {
 
           <div className="about-block profile-stack">
             <div>
-              <div className="eyebrow">Resume Highlights</div>
+              <div className="eyebrow">Leadership Evidence</div>
               <ul className="resume-highlight-list resume-highlight-list--compact">
                 {resumeHighlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
@@ -190,7 +189,7 @@ export function AboutContent() {
       </section>
 
       <section className="tools-section tools-section--compact reveal-section" ref={stackRef}>
-        <div className="eyebrow">Stack and Learning</div>
+        <div className="eyebrow">Stack and Certifications</div>
         <h2 className="section-title dark">Tools, platforms, and certifications.</h2>
         <div className="profile-stack-grid">
           <div className="tools-grid tools-grid--compact">
